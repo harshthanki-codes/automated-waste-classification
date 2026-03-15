@@ -1,0 +1,201 @@
+# Waste Classification System
+
+This repository provides a production-ready pipeline for image-based waste classification.  
+The solution is built using TensorFlow, MobileNetV2, and a modular architecture suitable for real-world deployment and enterprise integration.
+
+The objective is to classify waste images into three categories:
+- organic
+- recyclable
+- non_recyclable
+
+The project includes dataset preparation, training pipelines, evaluation utilities, model export, and a Streamlit-based UI for quick inference.
+
+---
+
+## 1. System Architecture
+
+The system follows a modular and scalable architecture designed for maintainability:
+
+1. Data ingestion and preprocessing  
+2. Dataset splitting (train/val/test)  
+3. Model training using transfer learning (MobileNetV2)  
+4. Model evaluation on test datasets  
+5. Model export to H5/TFLite formats  
+6. Streamlit web application for inference  
+
+This structure ensures clear separation of responsibilities and makes the project suitable for production environments.
+
+---
+
+## 2. Technology Stack
+
+- Python 3.10  
+- TensorFlow / Keras  
+- NumPy / PIL  
+- Streamlit  
+- Flask (optional)  
+- TFLite (for lightweight deployment)  
+
+---
+
+## 3. Directory Structure
+
+Automated_waste_classification/
+│
+├── data/
+│ ├── raw/ # Original dataset
+│ └── processed/ # Train/validation/test splits
+│
+├── models/
+│ └── mobilenetv2_best.h5 # Trained model (required)
+│
+├── src/
+│ ├── train_mobilenetv2.py
+│ ├── evaluate_test.py
+│ ├── predict.py
+│ ├── split_data.py
+│ ├── app_streamlit.py
+│ └── utility scripts
+│
+├── test_images/
+│ └── sample images for testing
+│
+└── requirements.txt
+
+yaml
+Copy code
+
+---
+
+## 4. Setup Instructions
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+yaml
+Copy code
+
+Verify TensorFlow installation:
+
+python -c "import tensorflow as tf; print(tf.version)"
+
+yaml
+Copy code
+
+---
+
+## 5. Training the Model
+
+Ensure your dataset is prepared in the following structure:
+
+data/raw/
+│
+├── organic/
+├── recyclable/
+└── non_recyclable/
+
+yaml
+Copy code
+
+Split the dataset:
+
+python src/split_data.py
+
+powershell
+Copy code
+
+Start training:
+
+python src/train_mobilenetv2.py
+
+css
+Copy code
+
+Upon completion, the trained model will be saved to:
+
+models/mobilenetv2_best.h5
+
+yaml
+Copy code
+
+---
+
+## 6. Running the Streamlit Application
+
+Navigate to the `src` directory:
+
+cd src
+
+yaml
+Copy code
+
+Launch the application:
+
+streamlit run app_streamlit.py
+
+yaml
+Copy code
+
+The application will open in your browser.  
+Upload an image and the system will return:
+
+- Predicted class  
+- Confidence score  
+
+---
+
+## 7. Model Evaluation
+
+Run evaluation on the test split:
+
+python src/evaluate_test.py
+
+yaml
+Copy code
+
+This script prints accuracy, confusion matrix, and other metrics.
+
+---
+
+## 8. Model Export (Optional)
+
+Convert model to TFLite format for lightweight deployment:
+
+python src/export_models.py
+
+yaml
+Copy code
+
+The exported model is stored in the `models/` directory.
+
+---
+
+## 9. Deployment Notes
+
+- The Streamlit UI is suitable for demos and rapid prototyping.  
+- For production, the model can be deployed as a REST API using Flask or FastAPI.  
+- TFLite version enables deployment on mobile or edge devices.  
+- CPU-only environments are supported; GPU is not required.
+
+---
+
+## 10. Best Practices
+
+- Keep the dataset balanced to maintain high model accuracy.  
+- Retrain the model periodically if new waste types or variations are introduced.  
+- Monitor confidence scores to detect uncertain predictions.  
+- Store the model file securely and version it properly for reproducibility.
+
+---
+
+## 11. Requirements
+
+The complete list of dependencies can be found in `requirements.txt`.
+
+---
+
+## 12. License
+
+This project is intended for educational and practical machine learning applications.  
+Use and distribution rights can be modified based on organizational standards.
